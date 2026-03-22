@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejani Property Management</title>
+    <style>
+* { box-sizing: border-box; }
+body { 
+  background-color: #f9fafb; 
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; 
+  margin: 0; 
+  line-height: 1.6; 
+  color: #374151; 
+}
+.no-emoji { font-family: Arial, sans-serif; }
+.py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.p-12 { padding: 3rem; }
+.p-6 { padding: 1.5rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-16 { margin-bottom: 4rem; }
+.mb-20 { margin-bottom: 5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.w-full { width: 100%; }
+.h-screen { height: 100vh; }
+.max-w-6xl { max-width: 96rem; }
+.max-w-5xl { max-width: 80rem; }
+.max-w-3xl { max-width: 48rem; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-xl { font-size: 1.25rem; }
+.font-black { font-weight: 900; }
+.font-bold { font-weight: 700; }
+.text-center { text-align: center; }
+.leading-relaxed { line-height: 1.625; }
+.text-white { color: white; }
+.text-gray-900 { color: #111827; }
+.text-gray-600 { color: #4b5563; }
+.text-gray-700 { color: #374151; }
+.text-blue-600 { color: #2563eb; }
+.bg-white { background-color: white; }
+.bg-gray-50 { background-color: #f9fafb; }
+.bg-blue-50 { background-color: #eff6ff; }
+.border-blue-200 { border-color: #dbeafe; }
+.bg-blue-600 { background-color: #2563eb; }
+.bg-green-50 { background-color: #f0fdf4; }
+.border-green-200 { border-color: #bbf7d0; }
+.bg-green-600 { background-color: #16a34a; }
+.bg-emerald-50 { background-color: #ecfdf5; }
+.border-emerald-200 { border-color: #a7f3d0; }
+.bg-emerald-600 { background-color: #059669; }
+.bg-orange-50 { background-color: #fff7ed; }
+.border-orange-200 { border-color: #fed7aa; }
+.bg-orange-500 { background-color: #f97316; }
+.bg-purple-50 { background-color: #faf5ff; }
+.border-purple-200 { border-color: #e9d5ff; }
+.bg-purple-600 { background-color: #9333ea; }
+.bg-gray-700 { background-color: #374151; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+@media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lg\:col-span-1 { grid-column: span 1 / span 1; } }
+.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.items-end { align-items: end; }
+.rounded-3xl { border-radius: 1.5rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.border { border-width: 1px; border-color: #d1d5db; }
+.border-2 { border-width: 2px; }
+.shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.transition-all { transition: all 0.3s; }
+.hover\:shadow-2xl:hover { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+.hover\:-translate-y-2:hover { transform: translateY(-0.5rem); }
+.focus\:border-blue-500:focus { border-color: #3b82f6; }
+.focus\:ring-4:focus { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+.block { display: block; }
+.object-cover { object-fit: cover; }
+header { position: relative; }
+.hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to right, rgba(0,0,0,0.4), rgba(0,0,0,0.2), rgba(0,0,0,0.4)); display: flex; align-items: center; justify-content: center; padding: 2rem; z-index: 1; }
+.hero-content { text-align: center; color: white; max-width: 64rem; margin: 0 auto; z-index: 2; position: relative; }
+.hero-content h1 { font-size: clamp(2.5rem, 10vw, 5rem); font-weight: 900; margin-bottom: 1.5rem; text-shadow: 0 4px 8px rgba(0,0,0,0.5); line-height: 1; }
+.hero-content p { font-size: clamp(1rem, 4vw, 1.5rem); margin-bottom: 2.5rem; max-width: 48rem; margin-left: auto; margin-right: auto; line-height: 1.6; }
+.hero-buttons { display: flex; flex-direction: column; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+@media (min-width: 640px) { .hero-buttons { flex-direction: row; gap: 1.5rem; } }
+.btn-primary { background-color: #2563eb; color: white; font-weight: 700; padding: 1rem 2.5rem; border-radius: 1.5rem; font-size: 1.125rem; text-decoration: none; box-shadow: 0 10px 20px rgba(37,99,235,0.4); transition: all 0.3s; display: inline-block; border: none; cursor: pointer; }
+.btn-primary:hover { background-color: #1d4ed8; box-shadow: 0 15px 30px rgba(37,99,235,0.5); transform: translateY(-2px); }
+.btn-secondary { border: 3px solid white; color: white; font-weight: 700; padding: 1rem 2.5rem; border-radius: 1.5rem; font-size: 1.125rem; text-decoration: none; transition: all 0.3s; display: inline-block; background: transparent; }
+.btn-secondary:hover { background-color: white; color: #1f2937; }
+input, select { border: 1px solid #d1d5db; border-radius: 1.5rem; padding: 1rem; font-size: 1rem; }
+input[type="range"] { height: 6px; background: #e5e7eb; border-radius: 9999px; accent-color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <header class="relative">
+        <img src="https://images.unsplash.com/photo-1601873462062-8e5b114b6ca0?w=2070&q=80" alt="Nairobi Kenya Apartments Building" class="w-full object-cover" style="height: 70vh; width: 100%; display: block;">
+        <div class="hero-overlay">
+            <div class="hero-content no-emoji">
+                <h1 class="text-6xl md:text-8xl font-black mb-8" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));">KEJANI</h1>
+                <p class="text-2xl md:text-3xl mb-12 max-w-3xl mx-auto leading-relaxed" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
+                    Professional property management for Nairobi apartments
+                </p>
+                <div class="hero-buttons">
+                    <a href="#search" class="btn-primary">Start Free</a>
+                    <a href="#features" class="btn-secondary">Features</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="search" class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center text-gray-900 mb-6 no-emoji">Search Apartments</h2>
+            <p class="text-2xl text-center text-gray-600 mb-16 no-emoji">Find perfect rentals in Nairobi</p>
+            <form class="p-12 rounded-3xl shadow-2xl border bg-white/80" onsubmit="searchProperties(); return false;">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-end">
+                    <input id="location" type="text" placeholder="Nairobi, Westlands..." class="w-full p-6 border rounded-3xl focus:border-blue-500 focus:ring-4 focus:ring-blue-100">
+                    <select id="type" class="w-full p-6 border rounded-3xl focus:border-blue-500">
+                        <option>All</option>
+                        <option>Apartment</option>
+                        <option>House</option>
+                    </select>
+                    <div>
+                        <input type="range" id="price" min="0" max="500000" value="100000" class="w-full">
+                        <span id="priceVal" class="block text-center font-bold text-xl text-blue-600 mt-2">KSh 100,000</span>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-6 px-10 rounded-3xl lg:col-span-1">
+                        Search
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center text-gray-900 mb-20 no-emoji">Key Features</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="p-12 rounded-3xl bg-blue-50 border-2 border-blue-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-blue-600 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">Login</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">Authentication</h3>
+                    <p class="text-xl text-gray-700 text-center">Landlord & tenant login with sessions</p>
+                </div>
+                <div class="p-12 rounded-3xl bg-green-50 border-2 border-green-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-green-600 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">House</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">Properties</h3>
+                    <p class="text-xl text-gray-700 text-center">Add, edit, delete properties</p>
+                </div>
+                <div class="p-12 rounded-3xl bg-emerald-50 border-2 border-emerald-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-emerald-600 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">Users</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">Tenants</h3>
+                    <p class="text-xl text-gray-700 text-center">Add tenants, assign to properties</p>
+                </div>
+                <div class="p-12 rounded-3xl bg-orange-50 border-2 border-orange-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-orange-500 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">Bill</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">Billing</h3>
+                    <p class="text-xl text-gray-700 text-center">Rent + water bills, payments</p>
+                </div>
+                <div class="p-12 rounded-3xl bg-purple-50 border-2 border-purple-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-purple-600 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">Chart</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">Dashboard</h3>
+                    <p class="text-xl text-gray-700 text-center">Income, pending, tenant overview</p>
+                </div>
+                <div class="p-12 rounded-3xl bg-gray-50 border-2 border-gray-200 hover:shadow-2xl hover:-translate-y-2 transition-all">
+                    <div class="w-24 h-24 bg-gray-700 rounded-2xl flex items-center justify-center mb-8 mx-auto text-3xl font-bold text-white">DB</div>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">SQLite</h3>
+                    <p class="text-xl text-gray-700 text-center">Ready database for all data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const priceSlider = document.getElementById('price');
+    const priceVal = document.getElementById('priceVal');
+    if (priceSlider && priceVal) {
+        priceSlider.addEventListener('input', (e) => {
+            priceVal.textContent = `KSh ${parseInt(e.target.value).toLocaleString()}`;
+        });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = document.querySelector(anchor.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+});
+
+function searchProperties() {
+    const results = document.querySelector('#search p:last-child');
+    results.textContent = 'Searching... (demo)';
+    setTimeout(() => {
+        results.textContent = 'Demo search complete - properties would load here';
+    }, 1000);
+}
+    </script>
+</body>
+</html>
